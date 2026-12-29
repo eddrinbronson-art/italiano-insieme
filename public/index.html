@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Italiano insieme</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#9ad8f0,#13265a);--card:light-dark(#fff,#0b1733);--ink:light-dark(#10294a,#eaf2ff);--line:light-dark(#d5e0ec,#33497a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:28px 16px}h1{font:400 40px/1.1 Georgia,serif;margin:0 0 20px;text-align:center}
+section{background:var(--card);border-radius:14px;padding:18px;margin-bottom:16px;border-top:10px solid #f08a24}section+section{border-color:#dc4473}
+h2{margin:0;font-size:22px}dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}dt{font-size:13px}dd{margin:0;font-size:28px;font-weight:700}
+ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px}
+li b{display:block;border:2px dashed var(--line);border-radius:8px;padding:8px 0;min-height:44px}li.on b{background:#ffc53d;border:2px solid #ffc53d;color:#10294a}
+small{display:block;margin-top:12px}
+</style></head><body><main><h1>Italiano insieme</h1><div id="out">Loading…</div></main>
+<script>
+const out=document.getElementById('out');
+const el=(t,text,parent)=>{const e=parent.appendChild(document.createElement(t));if(text!=null)e.textContent=text;return e};
+const iso=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(d);
+async function load(){
+  try{
+    const data=await (await fetch('data.json?'+Date.now())).json();out.textContent='';
+    const week=[...Array(7)].map((_,i)=>iso(new Date(Date.now()-(6-i)*864e5)));
+    for(const p of Object.values(data)){
+      const dates=Object.keys(p.days).sort();
+      // XP gained on a day = that day's total minus the previous reading; unknown for the first day tracked
+      const gain=d=>{const i=dates.indexOf(d);return i>0?p.days[d]-p.days[dates[i-1]]:null};
+      const s=el('section',null,out);el('h2',p.name,s);
+      const dl=el('dl',null,s),today=gain(week[6]);
+      for(const [k,v] of [['Italian XP',p.italianXp.toLocaleString()],['XP today',today??'–'],['Duolingo streak',p.streak]]){const c=el('div',null,dl);el('dt',k,c);el('dd',v,c)}
+      const ol=el('ol',null,s);
+      for(const d of week){const g=gain(d),li=el('li',null,ol);if(g>0)li.className='on';el('b',g>0?'+'+g:'',li);el('span',new Date(d+'T12:00').toLocaleDateString('en',{weekday:'short'}),li)}
+      el('small','Tracking since '+new Date(dates[0]+'T12:00').toLocaleDateString('en',{month:'short',day:'numeric'})+'. Last checked '+new Date(p.checked).toLocaleString('en',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'.',s);
+    }
+  }catch(e){out.textContent='Couldn’t load progress. Refresh to try again.'}
+}
+load();setInterval(load,300000);
+</script></body></html>
