@@ -3,9 +3,18 @@
   "name": "EddrinBron",
   "streak": 1,
   "italianXp": 52,
-  "checked": "2026-12-29T21:40-05:00",
+  "checked": "2026-12-29T22:05-05:00",
   "days": {
    "2026-12-29": 52
   }
+ },
+ "asasnyder1": {
+  "days": {
+   "2026-12-29": 23
+  },
+  "name": "AsaSnyder1",
+  "streak": 1,
+  "italianXp": 23,
+  "checked": "2026-12-29T22:05-05:00"
  }
 }
