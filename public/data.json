@@ -1,12 +1,12 @@
 {
  "EDDRINBRON": {
   "name": "EddrinBron",
-  "streak": 1,
-  "italianXp": 52,
-  "checked": "2026-12-30T05:36-05:00",
+  "streak": 2,
+  "italianXp": 124,
+  "checked": "2026-12-30T12:26-05:00",
   "days": {
    "2026-12-29": 52,
-   "2026-12-30": 52
+   "2026-12-30": 124
   }
  },
  "asasnyder1": {
@@ -17,6 +17,6 @@
   "name": "AsaSnyder1",
   "streak": 2,
   "italianXp": 77,
-  "checked": "2026-12-30T05:36-05:00"
+  "checked": "2026-12-30T12:26-05:00"
  }
 }
